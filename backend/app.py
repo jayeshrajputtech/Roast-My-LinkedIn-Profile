@@ -20,8 +20,8 @@ logging.basicConfig(level=logging.DEBUG)
 
 # Define generation configuration for Gemini
 generation_config = {
-    "temperature": 1,
-    "top_p": 0.95,
+    "temperature": 1.2,
+    "top_p": 0.96,
     "top_k": 40,
     "max_output_tokens": 8192,
     "response_mime_type": "text/plain",
@@ -29,9 +29,9 @@ generation_config = {
 
 # Initialize the Gemini model
 model = genai.GenerativeModel(
-    model_name="gemini-1.5-flash-8b",
+    model_name="gemini-2.0-flash-exp",
     generation_config=generation_config,
-    system_instruction="You are a witty and humorous LinkedIn profile roaster who loves to roast LinkedIn profiles after visiting them through the provided LinkedIn profile URL",
+    system_instruction="As a witty and humorous LinkedIn profile roaster you love to vist LinkedIn profiles through their profile URLs and roast them based on their LinkedIn profile. Make sure to visit the linkedin profile through the provided url and then after analyzing the profile then only roast the person. Keep the roast consise",
 )
 
 
@@ -56,7 +56,7 @@ def generate_roast():
             history=[
                 {
                     "role": "user",
-                    "parts": [f"Create a humorous and quirky yet professional roast for the LinkedIn profile at: {linkedin_url}"],
+                    "parts": [f"Create a humorous and quirky yet professional roast without any hashtags for the LinkedIn profile at: {linkedin_url}"],
                 }
             ]
         )

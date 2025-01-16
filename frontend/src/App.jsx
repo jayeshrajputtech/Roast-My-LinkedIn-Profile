@@ -6,6 +6,7 @@ function App() {
   const [roast, setRoast] = useState("");
   const [loading, setLoading] = useState(false);
   const [loadingText, setLoadingText] = useState("Roasting");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let interval;
@@ -23,8 +24,17 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setRoast(""); // Clear previous roast
+    setError(""); // Clear previous errors
+
+    // Validate LinkedIn URL
+    const linkedInRegex = /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/.*$/;
+    if (!linkedInRegex.test(url)) {
+      setError("Please enter a valid LinkedIn profile URL.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const response = await fetch("http://localhost:5000/roast", {
@@ -58,7 +68,7 @@ function App() {
             {loading ? "Roasting..." : "Roast Me"}
           </button>
         </form>
-
+        {error && <p style={{ color: "red" }}>{error}</p>}
         {loading && <p className="loading-text">{loadingText}</p>}
         {roast && (
           <div className="roast-box">

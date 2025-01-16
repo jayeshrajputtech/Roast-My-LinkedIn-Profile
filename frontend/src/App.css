@@ -22,8 +22,6 @@ h1 {
   margin-bottom: 20px;
   font-size: 2rem;
   color: #333;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  /* Glow effect */
   text-align: center;
   white-space: nowrap;
   /* Prevents text from wrapping */

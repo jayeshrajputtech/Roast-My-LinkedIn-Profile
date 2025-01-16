@@ -4,7 +4,7 @@ from flask_cors import CORS
 import google.generativeai as genai
 import logging
 from dotenv import load_dotenv
-from awsgi import response
+
 # Load environment variables
 load_dotenv()
 
@@ -13,9 +13,10 @@ genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Configure Flask app
 app = Flask(__name__)
+CORS(app)  # Enable Cross-Origin Resource Sharing
 
 # Configure logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 
 # Define generation configuration for Gemini
 generation_config = {
@@ -73,6 +74,8 @@ def generate_roast():
         app.logger.error("An error occurred.", exc_info=True)
         return jsonify({"error": "An error occurred.", "details": str(e)}), 500
 
-#AWS Lambda Entrypoint
-def lambda_handler(event, context):
-    return response(app, event, context)
+#Uncomment below lines only while running the app.py on local environment for testing. For production deployment comment it out as we are using AWS Lambda as a compute environment.
+
+# if __name__ == "__main__":
+#     app.run(debug=True, port=5000)
+

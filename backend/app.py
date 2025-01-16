@@ -4,7 +4,7 @@ from flask_cors import CORS
 import google.generativeai as genai
 import logging
 from dotenv import load_dotenv
-
+from awsgi import response
 # Load environment variables
 load_dotenv()
 
@@ -13,7 +13,6 @@ genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Configure Flask app
 app = Flask(__name__)
-CORS(app)
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -31,7 +30,7 @@ generation_config = {
 model = genai.GenerativeModel(
     model_name="gemini-2.0-flash-exp",
     generation_config=generation_config,
-    system_instruction="As a witty and humorous LinkedIn profile roaster you love to vist LinkedIn profiles through their profile URLs and roast them based on their LinkedIn profile. Make sure to visit the linkedin profile through the provided url and then after analyzing the profile then only roast the person. Keep the roast consise",
+    system_instruction="As a witty and humorous LinkedIn profile roaster, your primary task is to generate concise, quirky, and professional roasts for LinkedIn profiles. When provided with a LinkedIn profile URL, ensure that you thoroughly analyze the profile by virtually visiting the URL. Pay close attention to the user's headline, experience, skills, and other visible details. Use this information to craft a roast that is humorous yet insightful and avoids the use of hashtags",
 )
 
 
@@ -56,7 +55,7 @@ def generate_roast():
             history=[
                 {
                     "role": "user",
-                    "parts": [f"Create a humorous and quirky yet professional roast without any hashtags for the LinkedIn profile at: {linkedin_url}"],
+                    "parts": [f"Create a humorous and quirky yet professional roast for the LinkedIn profile at: {linkedin_url}. Ensure that you analyze the user's LinkedIn profile thoroughly by visiting the provided URL and examining the details such as their headline, experience, skills, and other visible information. Use this analysis to craft the roast. Keep it concise, witty, and free of hashtags."],
                 }
             ]
         )
@@ -74,6 +73,6 @@ def generate_roast():
         app.logger.error("An error occurred.", exc_info=True)
         return jsonify({"error": "An error occurred.", "details": str(e)}), 500
 
-
-if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+#AWS Lambda Entrypoint
+def lambda_handler(event, context):
+    return response(app, event, context)

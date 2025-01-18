@@ -1,2 +1,4 @@
 backend/.env
 backend/test.py
+deployment.zip
+steps_for_lambda-deployment-linkedin-roast-app.txt

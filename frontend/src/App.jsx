@@ -8,6 +8,9 @@ function App() {
   const [loadingText, setLoadingText] = useState("Roasting");
   const [error, setError] = useState("");
 
+  // Lambda Function URL
+  const functionUrl = "https://<your-lambda-function-url>"; // Replace with your actual Lambda Function URL
+
   useEffect(() => {
     let interval;
     if (loading) {
@@ -37,16 +40,21 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/roast", {
+      const response = await fetch(functionUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ linkedin_url: url }),
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
       const data = await response.json();
       setRoast(data.roast);
     } catch (error) {
-      setRoast("Error generating roast. Please try again!");
+      setError("Error generating roast. Please try again!");
+      console.error("Error:", error);
     } finally {
       setLoading(false);
     }

@@ -9,7 +9,8 @@ function App() {
   const [error, setError] = useState("");
 
   // Lambda Function URL
-  const functionUrl = "https://<your-lambda-function-url>"; // Replace with your actual Lambda Function URL
+  const functionUrl = process.env.VITE_LAMBDA_FUNCTION_URL;
+  ; // Replace with your actual Lambda Function URL
 
   useEffect(() => {
     let interval;

@@ -29,7 +29,7 @@ generation_config = {
 
 # Initialize the Gemini model
 model = genai.GenerativeModel(
-    model_name="gemini-2.0-flash-exp",
+    model_name="gemini-4-hydrogen",
     generation_config=generation_config,
     system_instruction="As a witty and humorous LinkedIn profile roaster you love to vist LinkedIn profiles through their profile URLs and roast them based on their LinkedIn profile. Make sure to visit the linkedin profile through the provided url and then after analyzing the profile then only roast the person. Keep the roast consise",
 )
